@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Voyni: your solo journey, supported</title>
+    <meta name="description" content="Voyni is a calm companion app for first-time solo travellers: gentle safety cues, quiet family check-ins, effortless budgeting and memories.">
+    <meta name="theme-color" content="#6254A8">
+    <link rel="icon" type="image/png" href="Images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display:ital@0;1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="CSS/leaflet.css">
+    <link rel="stylesheet" href="CSS/app.css?v=5">
+</head>
+
+<body>
+    <main class="app">
+
+        <!-- HOME -->
+        <section class="screen active" id="home">
+            <p class="meta"><span id="today"></span></p>
+            <h1 class="greeting" id="greeting"></h1>
+            <p class="sub">Rishikesh, Uttarakhand</p>
+
+            <div class="safe-pill"><span class="dot"></span> Area feels calm · Low crowd</div>
+
+            <div class="card tap" role="button" tabindex="0" data-open="budget" aria-label="Open budget">
+                <p class="label">Budget</p>
+                <p class="value"><span id="home-left"></span> <small>left</small></p>
+                <div class="bar">
+                    <div class="bar-fill" id="home-bar"></div>
+                </div>
+            </div>
+
+            <div class="card tap" role="button" tabindex="0" data-open="memories" aria-label="Open memories">
+                <p class="label">Last memory</p>
+                <p class="body clamp" id="home-memory"></p>
+            </div>
+
+            <div class="dashed">How are you feeling today?</div>
+        </section>
+
+        <!-- SAFETY -->
+        <section class="screen calm" id="safety">
+            <p class="label green">Safety · Live</p>
+            <h1 class="title" id="safety-title">Looking around you…</h1>
+
+            <div class="safe-pill">
+                <span class="dot"></span>
+                <span id="safety-text">Checking your surroundings</span>
+                <small id="safety-time"></small>
+            </div>
+
+            <div id="map" class="map-box"></div>
+            <p class="fineprint" id="safety-note">
+                These are comfort cues from open map data, not a guarantee. Trust your instincts first.
+            </p>
+
+            <div class="card">
+                <p class="label">Calm places near you</p>
+                <div id="places-list">
+                    <p class="body">Finding places…</p>
+                </div>
+            </div>
+            <button class="call-card" data-go="pretend">
+                <strong>Pretend call</strong>
+                <small>Get a call from someone who "knows" where you are</small>
+            </button>
+
+            <button class="sos" id="sos">
+                <span class="sos-fill" id="sos-fill"></span>
+                <span class="sos-text"><strong>SOS</strong><small>Press and hold</small></span>
+            </button>
+        </section>
+
+        <!-- JOURNEY -->
+        <section class="screen" id="journey">
+            <h1 class="title">Your story so far.</h1>
+            <p class="sub">Day 3 · Rishikesh</p>
+
+            <div class="seg">
+                <button class="seg-btn active" data-view="memories">Memories</button>
+                <button class="seg-btn" data-view="budget">Budget</button>
+            </div>
+
+            <div class="view active" id="memories">
+                <div id="memory-list"></div>
+                <form class="card form" id="memory-form">
+                    <textarea id="memory-text" placeholder="What's a moment from today?" required></textarea>
+                    <select id="memory-mood">
+                        <option>Peaceful</option>
+                        <option>Curious</option>
+                        <option>Grounded</option>
+                        <option>Joyful</option>
+                        <option>Uneasy</option>
+                    </select>
+                    <button type="submit">+ Add memory</button>
+                </form>
+            </div>
+
+            <div class="view" id="budget">
+                <div class="card lav">
+                    <p class="label">Total spent</p>
+                    <p class="value" id="spent"></p>
+                    <div class="bar">
+                        <div class="bar-fill" id="budget-bar"></div>
+                    </div>
+                </div>
+                <div id="expense-list"></div>
+                <form class="card form" id="expense-form">
+                    <input id="expense-name" placeholder="What was it?" required>
+                    <input id="expense-amount" type="number" min="1" placeholder="Amount in ₹" required>
+                    <button type="submit">+ Add expense</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section class="screen" id="profile">
+            <div class="who">
+                <div class="avatar" id="avatar"></div>
+                <div>
+                    <p class="value" id="profile-name"></p>
+                    <p class="sub" id="profile-sub">Rishikesh trip · Day 3</p>
+                </div>
+            </div>
+
+            <p class="label">Sharing</p>
+            <div class="card list">
+                <label class="toggle-row">Share location quietly <input type="checkbox" data-key="share"></label>
+                <label class="toggle-row">Show my mood to family <input type="checkbox" data-key="mood"></label>
+                <label class="toggle-row">Gentle check-in reminders <input type="checkbox" data-key="reminders"></label>
+            </div>
+
+            <p class="label">Your info</p>
+            <div class="card list">
+                <button class="link-row" data-go="family">Family contacts <span id="family-count">Add someone ›</span></button>
+                <div class="link-row">Emergency info <span>›</span></div>
+                <button class="link-row" id="show-intro" type="button">What is Voyni? <span>›</span></button>
+                <button class="link-row" id="retake">Retake my travel quiz <span id="retake-note">›</span></button>
+            </div>
+
+            <p class="label">Trip</p>
+            <div class="card list">
+                <button class="link-row" data-go="tracking">Payment tracking <span>›</span></button>
+                <div class="link-row">Trip settings <span>›</span></div>
+            </div>
+            <p class="fineprint center-note">Voyni build 5</p>
+        </section>
+        <!-- FAMILY CONTACTS -->
+        <section class="screen" id="family" data-parent="profile">
+            <button class="back" data-go="profile">‹ Back</button>
+            <h1 class="title">Your people.</h1>
+            <p class="sub">They only get your location when you hold SOS.</p>
+
+            <div id="contact-list"></div>
+
+            <button class="btn-soft" id="pick-contacts" hidden>Choose from my phone</button>
+
+            <form class="card form" id="contact-form">
+                <input id="c-name" placeholder="Name" required>
+                <input id="c-phone" type="tel" inputmode="tel" placeholder="Phone number" required>
+                <input id="c-rel" placeholder="Relationship (Mom, Friend…)">
+                <button type="submit">+ Add contact</button>
+            </form>
+            <p class="form-msg" id="contact-msg" role="status"></p>
+            <p class="fineprint" id="pick-note"></p>
+        </section>
+
+        <!-- PAYMENT TRACKING -->
+        <section class="screen" id="tracking" data-parent="profile">
+            <button class="back" data-go="profile">‹ Back</button>
+            <h1 class="title">Payment tracking.</h1>
+            <p class="sub">Let your spending land in the budget without typing it in.</p>
+
+            <div class="card">
+                <p class="label">Option 1 · Apple Pay on iPhone</p>
+                <p class="body">When you tap to pay, your iPhone can send the amount and shop name to Voyni. It works with any card in Apple Wallet, including Chase. You confirm each one before it's added.</p>
+
+                <label class="label" for="site-url">Your Voyni web address</label>
+                <input id="site-url" type="url" placeholder="https://your-voyni.netlify.app" autocomplete="off">
+                <p class="fineprint">Use your hosted address, not localhost. Your iPhone can't reach localhost.</p>
+
+                <p class="label">Link to put in the Shortcut</p>
+                <code class="link-box" id="link-template"></code>
+                <button class="btn-soft" id="copy-link" type="button">Copy link</button>
+                <p class="form-msg" id="link-msg" role="status"></p>
+
+                <details class="steps">
+                    <summary>Show the 5 setup steps</summary>
+                    <ol>
+                        <li>On your iPhone open <strong>Shortcuts</strong> → <strong>Automation</strong> → <strong>+</strong> → <strong>Transaction</strong>.</li>
+                        <li>Choose the cards to watch, pick <strong>Run Immediately</strong>, then Next.</li>
+                        <li>Choose <strong>New Blank Automation</strong> and add the action <strong>URL</strong>.</li>
+                        <li>Paste the link above. Then tap <strong>[Amount]</strong> and replace it with the <strong>Amount</strong> variable, and <strong>[Merchant]</strong> with the <strong>Merchant</strong> variable.</li>
+                        <li>Add the action <strong>Open URLs</strong> and save. Pay once to test it.</li>
+                    </ol>
+                    <p class="fineprint">Menu names can differ slightly between iOS versions. Open Voyni in Safari for now. An icon added to the Home Screen keeps its own separate data until Voyni has a server.</p>
+                </details>
+            </div>
+
+            <div class="card">
+                <p class="label">Option 2 · Paste a bank alert</p>
+                <p class="body">Copy the text message or email your bank sends after a payment and paste it here. Works with Indian bank SMS and US card alerts.</p>
+                <textarea id="paste-text" placeholder="Paste the alert here…" class="w-full mt-8"></textarea>
+                <button class="btn-soft mt-8" id="paste-go" type="button">Read it</button>
+                <p class="form-msg" id="paste-msg" role="status"></p>
+            </div>
+
+            <div class="card soft">
+                <p class="label">Option 3 · Connect your bank (later)</p>
+                <p class="body">Linking a bank directly, like Chase through an aggregator such as Plaid, or India's Account Aggregator system, needs a secure server and approvals. We'll add it once Voyni has a backend.</p>
+            </div>
+        </section>
+
+        <!-- PRETEND CALL SETUP -->
+        <section class="screen" id="pretend" data-parent="safety">
+            <button class="back" data-go="safety">‹ Back</button>
+            <h1 class="title">Pretend call</h1>
+            <p class="sub">Someone "calls" you and talks like they're expecting you. Use it to step away from a
+                situation that feels off.</p>
+
+            <p class="label">Who's calling?</p>
+            <div class="choice" id="caller-choice"></div>
+
+            <p class="label">When?</p>
+            <div class="choice" id="delay-choice">
+                <button class="opt active" data-delay="0">Now</button>
+                <button class="opt" data-delay="15">In 15 sec</button>
+                <button class="opt" data-delay="60">In 1 min</button>
+            </div>
+
+            <button class="primary" id="start-call">Start</button>
+            <p class="fineprint mt-12">Keep Voyni open on screen. Phones pause timers when locked.</p>
+        </section>
+        <!-- SOS SHEET -->
+        <div class="sheet" id="sos-sheet" hidden>
+            <div class="sheet-card" role="dialog" aria-label="Emergency help">
+                <h2 class="title">Help is close.</h2>
+                <p class="sub" id="sos-status">Getting your location…</p>
+
+                <div id="sos-family"></div>
+
+                <p class="label">Call for help</p>
+                <div class="sos-calls">
+                    <a class="call-link danger" href="tel:112">Emergency · 112</a>
+                    <a class="call-link" href="tel:100">Police · 100</a>
+                    <a class="call-link" href="tel:102">Ambulance · 102</a>
+                    <a class="call-link" href="tel:1091">Women's helpline · 1091</a>
+                    <a class="call-link" href="tel:1363">Tourist helpline · 1363</a>
+                </div>
+                <button class="btn-soft" id="sos-close">I'm okay. Close</button>
+            </div>
+        </div>
+
+        <!-- FAKE CALL -->
+        <div class="call" id="call" hidden>
+            <div>
+                <div class="call-avatar" id="call-avatar"></div>
+                <h2 id="call-name"></h2>
+                <p id="call-status">incoming call…</p>
+            </div>
+            <div class="call-caption" id="call-caption" aria-live="polite"></div>
+            <div class="call-actions" id="call-incoming">
+                <button class="call-btn decline" id="call-decline">Decline</button>
+                <button class="call-btn accept" id="call-accept">Accept</button>
+            </div>
+            <div class="call-actions" id="call-live" hidden>
+                <button class="call-btn" id="call-mute" aria-pressed="false">Mute</button>
+                <button class="call-btn decline" id="call-end">End</button>
+            </div>
+        </div>
+
+        <!-- BOTTOM NAV -->
+        <nav class="nav">
+            <button class="nav-btn active" data-target="home" aria-label="Home">
+                <svg viewBox="0 0 24 24"><path class="tint" d="M5 10.5 12 4l7 6.5V20H5z"/><path class="line" d="M3.5 11 12 3.5 20.5 11M5.5 9.5V20.5h13V9.5M10 20.5v-5h4v5"/></svg>Home</button>
+            <button class="nav-btn" data-target="safety" aria-label="Safety">
+                <svg viewBox="0 0 24 24"><path class="tint" d="M12 3.5l7 2.8v5.4c0 4.3-3 7.4-7 8.8-4-1.4-7-4.5-7-8.8V6.3z"/><path class="line" d="M12 3.5l7 2.8v5.4c0 4.3-3 7.4-7 8.8-4-1.4-7-4.5-7-8.8V6.3zM9 12l2.2 2.2L15 10"/></svg>Safety</button>
+            <button class="nav-btn" data-target="journey" aria-label="Journey">
+                <svg viewBox="0 0 24 24"><path class="tint" d="M6 4h11a2 2 0 0 1 2 2v13H8a2 2 0 0 1-2-2z"/><path class="line" d="M6 4h11a2 2 0 0 1 2 2v13H8a2 2 0 0 1-2-2zM6 17a2 2 0 0 1 2-2h11M10 8h5"/></svg>Journey</button>
+            <button class="nav-btn" data-target="profile" aria-label="Profile">
+                <svg viewBox="0 0 24 24"><circle class="tint" cx="12" cy="8" r="4"/><path class="tint" d="M4.5 20c0-3.6 3.3-5.5 7.5-5.5s7.5 1.9 7.5 5.5z"/><circle class="line" cx="12" cy="8" r="4"/><path class="line" d="M4.5 20c0-3.6 3.3-5.5 7.5-5.5s7.5 1.9 7.5 5.5"/></svg>Profile</button>
+        </nav>
+
+    </main>
+    
+    <!-- CONFIRM A PAYMENT -->
+    <div class="sheet" id="pay-sheet" hidden>
+        <div class="sheet-card" role="dialog" aria-label="New payment">
+            <h2 class="title">New payment spotted</h2>
+            <p class="sub" id="pay-source"></p>
+            <form id="pay-form" class="form">
+                <label class="label" for="pay-name">Where</label>
+                <input id="pay-name" maxlength="60" required>
+                <label class="label" for="pay-amount" id="pay-amount-label">Amount (₹)</label>
+                <input id="pay-amount" type="number" inputmode="decimal" step="0.01" min="0.01" required>
+                <p class="fineprint" id="pay-note" role="status"></p>
+                <button class="primary mt-8" type="submit">Add to my budget</button>
+            </form>
+            <button class="btn-soft mt-12" id="pay-skip" type="button">Skip</button>
+        </div>
+    </div>
+
+    <!-- OPENING ANIMATION -->
+    <div class="splash" id="splash">
+        <img class="splash-art" src="Images/splash-scene.svg" alt="" width="400" height="400">
+        <h1 class="splash-word" aria-label="Voyni"><span>V</span><span>o</span><span>y</span><span>n</span><span>i</span></h1>
+        <p class="splash-tag">Your solo journey, supported.</p>
+        <button class="splash-skip" id="splash-skip" type="button">Skip</button>
+    </div>
+
+    <!-- WHAT IS VOYNI? INTRODUCTION -->
+    <div class="intro" id="intro" hidden>
+        <div class="intro-inner">
+            <div class="intro-top">
+                <img class="intro-logo" src="Images/logo.png" alt="Voyni" width="36" height="36">
+                <button class="intro-skip" id="intro-skip" type="button">Skip</button>
+            </div>
+            <div class="intro-slides">
+            <section class="slide active" aria-label="Slide 1 of 4">
+                <img class="slide-art" src="Images/intro-1-companion.svg" alt="A traveller with a backpack follows a winding path toward a map pin, with a friendly companion floating beside her." width="320" height="240">
+                <h2>Meet Voyni.</h2>
+                <p class="slide-lead">A calm companion for your first solo trips. Not a trip planner, and not a social network. Just quiet support while you explore on your own.</p>
+            </section>
+            <section class="slide" aria-label="Slide 2 of 4">
+                <img class="slide-art" src="Images/intro-2-safety.svg" alt="A phone showing a calm-zone map with a glowing you-are-here dot, an SOS button, a shield and a cup of coffee." width="320" height="240">
+                <h2>Feel safer, quietly.</h2>
+                <p class="slide-lead">Voyni tells you in plain words how the area around you feels: how busy it is, how well lit, and where the nearest calm places are. Hold SOS and your location is ready to send to the people you choose, with emergency numbers one tap away.</p>
+            </section>
+            <section class="slide" aria-label="Slide 3 of 4">
+                <img class="slide-art" src="Images/intro-3-family.svg" alt="A traveller on a hill sends a heart to a cosy lit house where her family waits." width="320" height="240">
+                <h2>Close to home, without the pings.</h2>
+                <p class="slide-lead">You decide who hears from you and when. No constant check-ins. And if a moment feels off, a pretend call gives you a natural reason to step away.</p>
+            </section>
+            <section class="slide" aria-label="Slide 4 of 4">
+                <img class="slide-art" src="Images/intro-4-memories.svg" alt="An open travel journal with polaroids, a pen, a pressed flower and a stack of rupee coins." width="320" height="240">
+                <h2>Spend and remember, effortlessly.</h2>
+                <p class="slide-lead">Payments land in your budget with one tap to confirm, and your best moments gather into a story to look back on. Next up: four quick questions so Voyni fits the way you travel.</p>
+            </section>
+            </div>
+            <div class="intro-bottom">
+                <div class="dots" id="intro-dots" aria-hidden="true"></div>
+                <div class="intro-buttons">
+                    <button class="btn-soft intro-back" id="intro-back" type="button">Back</button>
+                    <button class="primary intro-next" id="intro-next" type="button">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WELCOME QUIZ -->
+    <div class="welcome" id="welcome" hidden>
+        <div class="welcome-inner">
+            <div class="welcome-top">
+                <button class="back" id="w-back" type="button" aria-label="Previous question">‹ Back</button>
+                <div class="dots" id="w-dots" aria-hidden="true"></div>
+            </div>
+            <div class="w-step" id="w-step" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <script src="JS/app.js?v=5"></script>
+    <script src="JS/leaflet.js"></script>
+    <script src="JS/map.js?v=5"></script>
+    <script src="JS/family.js?v=5"></script>
+    <script src="JS/sos.js?v=5"></script>
+    <script src="JS/call.js?v=5"></script>
+    <script src="JS/payments.js?v=5"></script>
+    <script src="JS/intro.js?v=5"></script>
+    <script src="JS/onboarding.js?v=5"></script>
+
+    <!-- FAIL-SAFE: if the opening animation is still on screen after 8s, something didn't load.
+         Free the screen and say what's wrong, instead of leaving the app stuck. -->
+    <script>
+        setTimeout(function () {
+            var s = document.getElementById("splash");
+            if (!s || s.hidden) return;
+            s.hidden = true;
+            var problem = typeof window.travelerType === "function"
+                ? "Voyni hit a problem while starting. Press F12 and open Console to see it."
+                : "js/onboarding.js didn't load. Check the file is inside your js folder and named exactly onboarding.js.";
+            var b = document.createElement("div");
+            b.id = "load-error";
+            b.setAttribute("role", "alert");
+            b.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:300;padding:12px 16px;border-radius:12px;background:#FFF1CC;color:#5A4300;font:13px/1.5 sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.15)";
+            b.textContent = problem;
+            document.body.appendChild(b);
+        }, 8000);
+    </script>
+</body>
+
+</html>

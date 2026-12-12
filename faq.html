@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ | Voyni</title>
+  <meta name="description" content="Answers about accounts, data, safety cues, SOS, banks and Android.">
+  <meta name="theme-color" content="#6254A8">
+  <link rel="icon" type="image/png" href="Images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap">
+  <link rel="stylesheet" href="CSS/site.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><img src="Images/logo.png" alt="" width="40" height="40"><span>Voyni</span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="safety.html">Safety</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="faq.html" aria-current="page">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-small header-cta" href="app.html">Open the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap narrow">
+      <header class="page-head">
+        <p class="eyebrow">FAQ</p>
+        <h1>Questions people ask us</h1>
+      </header>
+      <details id="q-account"><summary>Do I need an account?</summary><p>No. Voyni asks for your first name and a few preferences, and keeps them on your own device.</p></details>
+      <details id="q-data"><summary>Where is my data stored?</summary><p>Your name, contacts, budget and memories are saved in your browser or app on your device. To show nearby places, Voyni asks OpenStreetMap-based map services about the area around you. Voyni does not run a server that stores your location.</p></details>
+      <details id="q-safe"><summary>Does a green screen mean a place is safe?</summary><p>No. It means the map data we can see looks comfortable. It is a cue, not a guarantee, and Voyni says so when it doesn't have enough information. See <a href='safety.html#limits'>what Voyni can't know</a>.</p></details>
+      <details id="q-sos"><summary>Does SOS text my family automatically?</summary><p>Not yet. Browsers don't allow silent texting, so Voyni prepares the message and you tap to send it. Automatic sending is planned for a version with a secure server.</p></details>
+      <details id="q-bank"><summary>Can Voyni connect to my bank or Apple Pay?</summary><p>Not directly. Apple does not let web apps read your Apple Pay history. Instead, an iPhone Shortcut can send each tap-to-pay to Voyni, and you can paste a bank alert. You confirm every payment before it is added.</p></details>
+      <details id="q-offline"><summary>Does it work offline?</summary><p>Your saved items open without a connection, but maps and nearby places need the internet.</p></details>
+      <details id="q-android"><summary>Is there an Android app?</summary><p>An Android app is built from the same code as the website. Until then, <a href='app.html'>open Voyni in your browser</a>.</p></details>
+      <details id="q-contact"><summary>How do I send feedback?</summary><p>Use the <a href='contact.html'>contact form</a>. We read every message.</p></details>
+    </div>
+  </main>
+
+  <footer class="site-footer clearfix">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">Voyni</p>
+        <p>Your solo journey, supported.</p>
+        <p><a class="btn btn-small" href="app.html">Open the app</a></p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="safety.html">Safety</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Good to know</h2>
+        <ul>
+          <li><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap (our map data)</a></li>
+          <li><a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet (the map library)</a></li>
+          <li><a href="https://incredibleindia.gov.in/en/emergency" target="_blank" rel="noopener">Official emergency numbers, India</a></li>
+          <li><a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal"><a href="#top">Back to top</a> &middot; &copy; <span id="year">2026</span> Voyni. A student design project.</p>
+  </footer>
+  <script src="JS/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Voyni</title>
+  <meta name="description" content="Send feedback, report a bug or ask a question about Voyni.">
+  <meta name="theme-color" content="#6254A8">
+  <link rel="icon" type="image/png" href="Images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap">
+  <link rel="stylesheet" href="CSS/site.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><img src="Images/logo.png" alt="" width="40" height="40"><span>Voyni</span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="safety.html">Safety</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-small header-cta" href="app.html">Open the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap narrow">
+      <header class="page-head">
+        <p class="eyebrow">Contact</p>
+        <h1>Tell us what you think</h1>
+        <p class="lead">Feedback, bugs, ideas, or a question about how Voyni works. All fields marked with * are required.</p>
+      </header>
+
+      <form id="contact-form" class="form-card" action="contact.php" method="post">
+        <p class="field"><label for="name">Your name *</label>
+          <input id="name" name="name" type="text" maxlength="60" required autocomplete="name">
+          <span class="field-error" id="err-name" role="alert"></span></p>
+
+        <p class="field"><label for="email">Email address *</label>
+          <input id="email" name="email" type="email" maxlength="120" required autocomplete="email">
+          <span class="field-error" id="err-email" role="alert"></span></p>
+
+        <p class="field"><label for="who">I am a *</label>
+          <select id="who" name="who" required>
+            <option value="">Choose one&hellip;</option>
+            <option value="first-time">First-time solo traveller</option>
+            <option value="experienced">Experienced solo traveller</option>
+            <option value="family">Family member or friend of a traveller</option>
+            <option value="other">Something else</option>
+          </select>
+          <span class="field-error" id="err-who" role="alert"></span></p>
+
+        <fieldset class="field">
+          <legend>How many solo trips have you taken? *</legend>
+          <label class="choice"><input type="radio" name="trips" value="none" required> This will be my first</label>
+          <label class="choice"><input type="radio" name="trips" value="1-3"> One to three</label>
+          <label class="choice"><input type="radio" name="trips" value="4+"> More than three</label>
+          <span class="field-error" id="err-trips" role="alert"></span>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>What is your message about? (optional)</legend>
+          <label class="choice"><input type="checkbox" name="topics[]" value="safety"> Safety</label>
+          <label class="choice"><input type="checkbox" name="topics[]" value="budget"> Budget</label>
+          <label class="choice"><input type="checkbox" name="topics[]" value="memories"> Memories</label>
+          <label class="choice"><input type="checkbox" name="topics[]" value="bug"> A bug</label>
+        </fieldset>
+
+        <p class="field"><label for="message">Your message *</label>
+          <textarea id="message" name="message" rows="6" minlength="10" maxlength="1000" required></textarea>
+          <span class="counter" id="counter">0 / 1000</span>
+          <span class="field-error" id="err-message" role="alert"></span></p>
+
+        <p class="field hp" aria-hidden="true"><label for="website">Leave this field empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></p>
+
+        <p class="field"><label class="choice"><input id="consent" type="checkbox" name="consent" value="yes" required> I agree that Voyni may store this message so it can reply. *</label>
+          <span class="field-error" id="err-consent" role="alert"></span></p>
+
+        <p><button class="btn" type="submit">Send message</button></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer clearfix">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">Voyni</p>
+        <p>Your solo journey, supported.</p>
+        <p><a class="btn btn-small" href="app.html">Open the app</a></p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="safety.html">Safety</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Good to know</h2>
+        <ul>
+          <li><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap (our map data)</a></li>
+          <li><a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet (the map library)</a></li>
+          <li><a href="https://incredibleindia.gov.in/en/emergency" target="_blank" rel="noopener">Official emergency numbers, India</a></li>
+          <li><a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal"><a href="#top">Back to top</a> &middot; &copy; <span id="year">2026</span> Voyni. A student design project.</p>
+  </footer>
+  <script src="JS/site.js"></script>
+</body>
+</html>

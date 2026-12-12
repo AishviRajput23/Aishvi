@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Features | Voyni</title>
+  <meta name="description" content="Every Voyni feature, how it compares with other tools, and what is built or planned.">
+  <meta name="theme-color" content="#6254A8">
+  <link rel="icon" type="image/png" href="Images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap">
+  <link rel="stylesheet" href="CSS/site.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><img src="Images/logo.png" alt="" width="40" height="40"><span>Voyni</span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="features.html" aria-current="page">Features</a></li>
+          <li><a href="safety.html">Safety</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-small header-cta" href="app.html">Open the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">Features</p>
+        <h1>Everything Voyni does, and what it leaves out</h1>
+        <p class="lead">Each feature answers one question: does this make a first-time solo traveller feel calmer?</p>
+      </header>
+
+      <section aria-labelledby="list-title">
+        <h2 id="list-title">The features</h2>
+        <dl class="feature-list">
+          <dt id="safety-cues">Calm-zone safety cues</dt>
+          <dd>Reads open map data around you and says, in plain words, how the area feels. If there isn't enough data it says so instead of guessing.</dd>
+          <dt id="sos">SOS you hold</dt>
+          <dd>Hold for a moment so pocket taps do nothing. Voyni then prepares your location message for the people you choose and lists emergency numbers.</dd>
+          <dt id="pretend-call">Pretend call</dt>
+          <dd>Choose who is calling and when. The call rings, then a friendly voice talks to you as if they're expecting you, with captions on screen.</dd>
+          <dt id="family">Family contacts</dt>
+          <dd>Add the people you trust by typing a number or, on supported Android phones, choosing from your contacts. No constant check-ins.</dd>
+          <dt id="budget">Budget that tracks itself</dt>
+          <dd>See what is left for the trip at a glance. Add expenses by hand, from an Apple Pay tap or from a pasted bank alert, and confirm each one.</dd>
+          <dt id="memories">Memories timeline</dt>
+          <dd>Write a line, pick a mood, and your trip becomes a story you can scroll back through.</dd>
+          <dt id="themes">Personal themes</dt>
+          <dd>Four colour themes and greetings that follow your answers to the welcome questions.</dd>
+        </dl>
+      </section>
+
+      <section aria-labelledby="compare-title">
+        <h2 id="compare-title">How Voyni compares</h2>
+        <div class="table-scroll">
+        <table class="data-table">
+          <caption>Typical solo-travel tools compared with Voyni (our own summary from interviews and app reviews).</caption>
+          <thead>
+            <tr><th scope="col">What matters to a solo traveller</th><th scope="col">Voyni</th><th scope="col">Map app</th><th scope="col">Expense app</th><th scope="col">Travel planner</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Says how an area feels</th><td>Yes</td><td>Partly</td><td>No</td><td>No</td></tr>
+            <tr><th scope="row">Quiet family reassurance</th><td>Yes</td><td>Partly</td><td>No</td><td>No</td></tr>
+            <tr><th scope="row">Budget without typing</th><td>Yes</td><td>No</td><td>Yes</td><td>Partly</td></tr>
+            <tr><th scope="row">Memories organise themselves</th><td>Yes</td><td>No</td><td>No</td><td>Partly</td></tr>
+            <tr><th scope="row">Calm, uncluttered screens</th><td>Yes</td><td>Partly</td><td>Partly</td><td>No</td></tr>
+            <tr><th scope="row">Needs an account</th><td>No</td><td>Often</td><td>Yes</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="status-title">
+        <h2 id="status-title">What is built, and what is next</h2>
+        <div class="table-scroll">
+        <table class="data-table">
+          <caption>Build status of Voyni's main features.</caption>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Status</th><th scope="col">Note</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Safety cues, map, SOS, pretend call</th><td>Built</td><td>Pretend call uses scripted replies for now.</td></tr>
+            <tr><th scope="row">Family contacts, budget, memories</th><td>Built</td><td>Saved on your device.</td></tr>
+            <tr><th scope="row">Apple Pay and bank-alert tracking</th><td>Built</td><td>Direct bank links need a secure server first.</td></tr>
+            <tr><th scope="row">AI-powered pretend call</th><td>Next</td><td>Needs a small server to keep keys private.</td></tr>
+            <tr><th scope="row">Automatic SOS texts</th><td>Next</td><td>Needs a server and a messaging service.</td></tr>
+            <tr><th scope="row">Social community, live interpreter</th><td>Not planned</td><td>They would add noise, which goes against Voyni.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer clearfix">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">Voyni</p>
+        <p>Your solo journey, supported.</p>
+        <p><a class="btn btn-small" href="app.html">Open the app</a></p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="safety.html">Safety</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Good to know</h2>
+        <ul>
+          <li><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap (our map data)</a></li>
+          <li><a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet (the map library)</a></li>
+          <li><a href="https://incredibleindia.gov.in/en/emergency" target="_blank" rel="noopener">Official emergency numbers, India</a></li>
+          <li><a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal"><a href="#top">Back to top</a> &middot; &copy; <span id="year">2026</span> Voyni. A student design project.</p>
+  </footer>
+  <script src="JS/site.js"></script>
+</body>
+</html>
