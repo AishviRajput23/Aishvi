@@ -1,370 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Voyni: travel solo, not unsupported</title>
-    <meta name="description" content="Voyni is a calm companion for solo travellers: help one tap away, an honest read of the area, money that tracks itself and a journal of your trip.">
-    <meta name="theme-color" content="#0B4451">
-    <link rel="icon" type="image/png" href="Images/logo.png">
-    <link rel="preload" href="Fonts/yatra-one.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="CSS/leaflet.css">
-    <link rel="stylesheet" href="CSS/app.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solo travel, quietly supported | Voyni</title>
+  <meta name="description" content="Voyni is a calm companion app for first-time solo travellers: gentle safety cues, quiet family contact, effortless budgeting and memories.">
+  <meta name="theme-color" content="#0B4451">
+  <link rel="icon" type="image/png" href="Images/logo.png">
+  <link rel="stylesheet" href="CSS/site.css">
 </head>
-
-<body>
-    <!-- Icons: one drawing style, reused everywhere with <use> -->
-    <svg class="sprite" aria-hidden="true">
-        <symbol id="i-today" viewBox="0 0 24 24"><path d="M3 16c3-3 6-4.5 9-4.5s6 1.5 9 4.5M3 20h18M12 4v3M5.5 7l1.5 2M18.5 7 17 9"/></symbol>
-        <symbol id="i-near" viewBox="0 0 24 24"><path d="M12 21c-4-5-6.5-8-6.5-11.5a6.5 6.5 0 0 1 13 0C18.5 13 16 16 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></symbol>
-        <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="m5.8 5.8 3.6 3.6M14.6 14.6l3.6 3.6M18.2 5.8l-3.6 3.6M9.4 14.6l-3.6 3.6"/></symbol>
-        <symbol id="i-money" viewBox="0 0 24 24"><path d="M7 4h10M7 8.5h10M7 4h3.5a4.5 4.5 0 0 1 0 9H7l7 7"/></symbol>
-        <symbol id="i-journal" viewBox="0 0 24 24"><path d="M6 3.5h11.5v17H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2zM8 3.5v17M11.5 8h3M11.5 11.5h3"/></symbol>
-        <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4h4l1.5 4.5L8 10.2a12 12 0 0 0 5.8 5.8l1.7-2.5L20 15v4a1.5 1.5 0 0 1-1.7 1.5A15.5 15.5 0 0 1 3.5 5.7 1.5 1.5 0 0 1 5 4z"/></symbol>
-        <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5 3.5 10l7 3.5 3.5 7zM10.5 13.5l10-10"/></symbol>
-        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
-        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-        <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-        <symbol id="i-back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
-        <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
-        <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="8.7" cy="10" r="1.6"/><path d="m4 17 5-4 3 2 4-4.5 4.5 4.5"/></symbol>
-        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-        <symbol id="i-care" viewBox="0 0 24 24"><path d="M12 5v9M12 18.5v.2"/></symbol>
-        <symbol id="i-ask" viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 17.8v.2"/></symbol>
-        <symbol id="i-food" viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-5 7.4V20H9v-1.6A8 8 0 0 1 4 11zM9 7.5c0-1.5 1-1.5 1-3M13.5 7.5c0-1.5 1-1.5 1-3"/></symbol>
-        <symbol id="i-stay" viewBox="0 0 24 24"><path d="M3.5 19V6M3.5 15.5h17V19M20.5 15.5V13a3 3 0 0 0-3-3H10v5.5"/><circle cx="6.8" cy="12" r="1.7"/></symbol>
-        <symbol id="i-travel" viewBox="0 0 24 24"><path d="M6.5 4h11A1.5 1.5 0 0 1 19 5.5V15a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5.5A1.5 1.5 0 0 1 6.5 4zM5 11h14M8.5 14.2v.1M15.5 14.2v.1M8 17l-2 3.5M16 17l2 3.5"/></symbol>
-        <symbol id="i-fun" viewBox="0 0 24 24"><path d="M4 7.5h16v3a1.8 1.8 0 0 0 0 3.5v3H4v-3a1.8 1.8 0 0 0 0-3.5zM14 7.5v9.5"/></symbol>
-        <symbol id="i-other" viewBox="0 0 24 24"><path d="M5.5 8h13l1 12.5h-15zM9 10.5V7a3 3 0 0 1 6 0v3.5"/></symbol>
-        <symbol id="i-calm-place" viewBox="0 0 24 24"><path d="M12 20.5V11M12 14c-4.5 0-7-2.5-7-7 4.5 0 7 2.5 7 7zM12 11.5c0-4 2.5-6.5 7-6.5 0 4.5-2.5 6.5-7 6.5z"/></symbol>
-        <symbol id="i-medic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></symbol>
-        <symbol id="i-bin" viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V4.5h5V7M7 7l.8 13h8.4L17 7"/></symbol>
-        <!-- moods: one face, five mouths -->
-        <symbol id="m-peaceful" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M9 14c1 1.4 3 1.4 4 0M19 14c1 1.4 3 1.4 4 0M11.5 19.5c2.5 2.5 6.5 2.5 9 0"/></symbol>
-        <symbol id="m-curious" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M11 13.5v.2M21 13.5v.2M19 9.3c1.3-.9 2.7-.9 4 0"/><circle cx="16" cy="20.5" r="2"/></symbol>
-        <symbol id="m-grounded" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M11 13.5v.2M21 13.5v.2M12 20.5h8"/></symbol>
-        <symbol id="m-joyful" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M11 13v.2M21 13v.2M10 18c1 7 11 7 12 0z"/></symbol>
-        <symbol id="m-uneasy" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M11 13.5v.2M21 13.5v.2M10.5 21c1.8-2 3.7-2 5.5 0s3.7 2 5.5 0"/></symbol>
-    </svg>
-
-    <div class="backdrop" id="backdrop"></div>
-
-    <div class="app" id="app">
-        <main>
-            <!-- TODAY: is everything okay, and what's next? -->
-            <section class="screen active" id="today" aria-labelledby="hello">
-                <div class="hero" id="hero">
-                    <div class="hero-scene" id="hero-scene"></div>
-                    <div class="hero-top">
-                        <p id="trip-line"></p>
-                        <button class="me" data-go="you" aria-label="You and your trip"><span data-initial></span></button>
-                    </div>
-                    <h1 id="hello"></h1>
-                </div>
-                <div class="sheet-body">
-                    <div class="checkin-live" id="checkin-live" hidden></div>
-                    <button class="area-row" data-go="nearby" id="area-row"></button>
-                    <button class="today-money" data-go="money">
-                        <span class="big" id="today-left"></span>
-                        <span class="cap" id="today-cap"></span>
-                        <span class="meter"><i id="today-meter"></i></span>
-                    </button>
-                    <div id="today-nudge"></div>
-                    <h2>How are you feeling?</h2>
-                    <div class="moods" id="today-moods"></div>
-                    <button class="last" data-go="journal" id="last-moment"></button>
-                </div>
-            </section>
-
-            <!-- NEARBY: what's around me? -->
-            <section class="screen" id="nearby" aria-labelledby="near-title">
-                <div class="map-wrap">
-                    <div id="map" hidden></div>
-                    <div id="radar" class="radar"></div>
-                    <button class="me on-map" data-go="you" aria-label="You and your trip"><span data-initial></span></button>
-                </div>
-                <div class="sheet-body lifted">
-                    <div class="tag" id="near-tag" hidden><span></span><button class="btn" id="use-location">Use my location</button></div>
-                    <h1 id="near-title">Looking around you…</h1>
-                    <ul class="evidence" id="evidence"></ul>
-                    <div class="chips scroll" id="near-filter" role="group" aria-label="Show places"></div>
-                    <ol class="places" id="places"></ol>
-                    <p class="small">Read from open map data, which can be missing or old. It's a hint, not a promise. Trust your instincts first.</p>
-                </div>
-            </section>
-
-            <!-- MONEY: can I afford this? -->
-            <section class="screen" id="money" aria-labelledby="money-title">
-                <header class="field">
-                    <div class="bar-top"><p id="money-place"></p><button class="me" data-go="you" aria-label="You and your trip"><span data-initial></span></button></div>
-                    <h1 id="money-title"></h1>
-                    <p id="money-sub"></p>
-                    <div class="days-chart" id="days-chart"></div>
-                </header>
-                <div class="sheet-body">
-                    <div class="pair">
-                        <button class="btn" id="add-expense"><svg><use href="#i-plus"/></svg>Add spending</button>
-                        <button class="btn soft" id="open-import">From a bank text</button>
-                    </div>
-                    <h2>Where it goes</h2>
-                    <div id="cats"></div>
-                    <h2>Everything you've spent</h2>
-                    <ul class="rows" id="expenses"></ul>
-                </div>
-            </section>
-
-            <!-- JOURNAL: what do I want to remember? -->
-            <section class="screen" id="journal" aria-labelledby="journal-title">
-                <header class="plain">
-                    <div class="bar-top"><p id="journal-sub"></p><button class="me" data-go="you" aria-label="You and your trip"><span data-initial></span></button></div>
-                    <h1 id="journal-title"></h1>
-                    <div class="pair">
-                        <button class="btn" id="add-moment"><svg><use href="#i-plus"/></svg>Add moment</button>
-                        <label class="btn soft" for="bulk-photos"><svg><use href="#i-photo"/></svg>Add photos</label>
-                        <input class="sr" id="bulk-photos" type="file" accept="image/*" multiple>
-                    </div>
-                    <p class="small" id="photo-note" role="status">Pick many at once. Voyni sorts them into days by the date they were taken.</p>
-                </header>
-                <div class="trail" id="trail"></div>
-            </section>
-
-            <!-- YOU -->
-            <section class="screen" id="you" aria-labelledby="you-title">
-                <header class="plain">
-                    <button class="back" id="you-back"><svg><use href="#i-back"/></svg>Back</button>
-                    <h1 id="you-title"></h1>
-                    <p id="you-sub"></p>
-                </header>
-                <div class="sheet-body flat">
-                    <div class="demo-note" id="demo-note" hidden>
-                        <p>You're looking at an example trip.</p>
-                        <button class="btn" id="end-demo">Start my own</button>
-                    </div>
-                    <h2>Your people</h2>
-                    <p class="small">They only hear from you when you tap send.</p>
-                    <ul class="rows" id="people"></ul>
-                    <button class="btn soft" id="add-person"><svg><use href="#i-plus"/></svg>Add someone</button>
-                    <h2>Your trip</h2>
-                    <button class="row-btn" data-sheet="trip-sheet"><span id="trip-row"></span><svg><use href="#i-next"/></svg></button>
-                    <button class="row-btn" data-sheet="medical-sheet"><span id="medical-row"></span><svg><use href="#i-next"/></svg></button>
-                    <h2>How you travel</h2>
-                    <div class="styles" id="style-pick"></div>
-                    <h2>Settings</h2>
-                    <label class="switch"><span>Suggest a check-in after dark</span><input type="checkbox" data-key="reminders"></label>
-                    <label class="switch"><span>Add my mood when I share where I am</span><input type="checkbox" data-key="mood"></label>
-                    <label class="switch"><span>Dim the app after sunset</span><input type="checkbox" data-key="dim"></label>
-                    <p class="small">Everything here stays on this device. Voyni has no account and no server.</p>
-                    <button class="btn danger-text" id="erase">Erase everything</button>
-                </div>
-            </section>
-        </main>
-
-        <nav class="nav" aria-label="Main">
-            <button data-go="today" class="on"><svg><use href="#i-today"/></svg>Today</button>
-            <button data-go="nearby"><svg><use href="#i-near"/></svg>Nearby</button>
-            <button class="help-btn" data-sheet="help"><span><svg><use href="#i-help"/></svg></span>Help</button>
-            <button data-go="money"><svg><use href="#i-money"/></svg>Money</button>
-            <button data-go="journal"><svg><use href="#i-journal"/></svg>Journal</button>
-        </nav>
-
-        <!-- FIRST RUN: the traveller crosses the bridge as you answer -->
-        <section class="start" id="start" hidden aria-live="polite">
-            <div class="start-scene" id="start-scene"></div>
-            <button class="back light" id="start-back"><svg><use href="#i-back"/></svg>Back</button>
-            <div class="start-card" id="start-card"></div>
-        </section>
-        <p class="toast" id="toast" role="status"></p>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><img src="Images/logo.png" alt="" width="40" height="40"><span>Voyni</span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="safety.html">Safety</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-small header-cta" href="app.html">Open the app</a>
     </div>
+  </header>
 
-    <!-- HELP: three steps, from awkward to urgent -->
-    <dialog class="sheet tall" id="help" aria-labelledby="help-title">
-        <div class="sheet-head"><h2 id="help-title">What do you need?</h2><button class="x" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
-        <div class="rung">
-            <h3><svg><use href="#i-call"/></svg>A reason to leave</h3>
-            <p>Your phone rings. Someone you know talks to you.</p>
-            <div class="chips scroll" id="callers" role="group" aria-label="Who calls"></div>
-            <div class="trio" id="call-when">
-                <button class="btn" data-delay="0">Call me now</button>
-                <button class="btn soft" data-delay="15">In 15 sec</button>
-                <button class="btn soft" data-delay="60">In 1 min</button>
-            </div>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">For first-time solo travellers</p>
+        <h1 id="hero-title">Solo travel, quietly supported.</h1>
+        <p class="lead">Voyni is a calm companion for your first trips alone. Help is one tap away on every screen. It gives you an honest read of the area, works out what you can spend today, and sorts your trip into a journal.</p>
+        <p class="cta-row"><a class="btn" href="app.html">Open the app</a> <a class="btn btn-ghost" href="how-it-works.html">See how it works</a></p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <nav class="jump" aria-label="On this page">
+        <p>Jump to:</p>
+        <ul>
+          <li><a href="#why">Why Voyni</a></li>
+          <li><a href="#pillars">Four pillars</a></li>
+          <li><a href="#who">Who it's for</a></li>
+          <li><a href="#start">Get started</a></li>
+        </ul>
+      </nav>
+
+      <section id="why" class="split" aria-labelledby="why-title">
+        <div>
+          <h2 id="why-title">Solo travel looks easy online. It doesn't always feel that way.</h2>
+          <p>We spoke with first-time solo travellers and heard the same things again and again:</p>
+          <ul class="ticks">
+            <li>Crowded or poorly lit places make them feel unsafe, and they often pretend to be on a phone call.</li>
+            <li>Family check-ins add stress instead of comfort.</li>
+            <li>Travel apps feel cluttered, loud and emotionally cold.</li>
+            <li>Tracking money and keeping photos organised is a chore they regret skipping.</li>
+          </ul>
+          <p>Voyni exists for that gap: support without overwhelming.</p>
         </div>
-        <div class="rung">
-            <h3><svg><use href="#i-send"/></svg>Someone to know</h3>
-            <p>Send where you are, in one tap.</p>
-            <button class="btn wide" id="share-where">Send where I am</button>
-            <p class="lead-in">Or check on me in</p>
-            <div class="trio" id="checkin-set">
-                <button class="btn soft" data-min="15">15 min</button>
-                <button class="btn soft" data-min="30">30 min</button>
-                <button class="btn soft" data-min="60">1 hour</button>
-            </div>
+        <figure class="art gif"><img src="Images/calm-dot.gif" alt="An animated green dot gently pulsing above the words This area feels calm." width="240" height="150" loading="lazy"><figcaption>The calm dot: Voyni's quiet way of saying this area feels calm.</figcaption></figure>
+      </section>
+
+      <section id="pillars" aria-labelledby="pillars-title">
+        <h2 id="pillars-title">Four pillars, one calm app</h2>
+        <div class="card-grid">
+          <article class="card">
+            <img src="Images/intro-2-safety.svg" alt="A phone showing the Help screen with a large SOS button, above a bridge at night." width="320" height="240" loading="lazy">
+            <h3>Safety &amp; reassurance</h3>
+            <p>An honest read of the area with its reasons, calm places nearby, and Help on every screen: a call, a message, or SOS.</p>
+            <p><a href="safety.html">How safety works</a></p>
+          </article>
+          <article class="card">
+            <img src="Images/intro-3-family.svg" alt="A phone ringing with an incoming pretend call, in front of a bridge at sunset." width="320" height="240" loading="lazy">
+            <h3>Quiet family connection</h3>
+            <p>You choose who hears from you and when. A pretend call gives you a reason to step away, and a check-in timer asks if you're okay.</p>
+            <p><a href="features.html#pretend-call">About the pretend call</a></p>
+          </article>
+          <article class="card">
+            <img src="Images/intro-4-memories.svg" alt="A phone showing daily spending bars and a photo journal, in front of a bridge at sunrise." width="320" height="240" loading="lazy">
+            <h3>Effortless budget &amp; memories</h3>
+            <p>Voyni tells you what you can spend today, not just what is left. Your photos sort themselves into the days of the trip.</p>
+            <p><a href="features.html#budget">About budgeting</a></p>
+          </article>
+          <article class="card">
+            <img src="Images/intro-1-companion.svg" alt="A traveller with a backpack crosses a hanging bridge over a river." width="320" height="240" loading="lazy">
+            <h3>A calm solo experience</h3>
+            <p>No social feeds, no streaks, no noisy alerts. Tell Voyni how you travel and it sets your colour and which places come first.</p>
+            <p><a href="how-it-works.html#step-2">About travel styles</a></p>
+          </article>
         </div>
-        <div class="sos-zone">
-            <button class="sos" id="sos"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55"/><circle class="fill" cx="60" cy="60" r="55" pathLength="100"/></svg><strong>SOS</strong><span>Hold</span></button>
-            <div><h3>I'm in danger</h3><p>Hold for a second and a half. Or call straight away:</p><a class="btn sos-call" href="tel:112">Call 112</a></div>
+      </section>
+
+      <section id="who" aria-labelledby="who-title">
+        <h2 id="who-title">Made for people like Agriti and Rohit</h2>
+        <div class="two-col">
+          <blockquote><p>I love to be alone, but I want to feel protected if something goes wrong.</p><footer>Agriti, 19, undergraduate student, Delhi</footer></blockquote>
+          <blockquote><p>If something helps me without demanding attention, I'll use it.</p><footer>Rohit, 22, design student, Bangalore</footer></blockquote>
         </div>
-    </dialog>
+        <p>They are the two travellers we designed around. <a href="about.html#people">Meet them</a>.</p>
+      </section>
 
-    <!-- SEND WHERE I AM / SOS -->
-    <dialog class="sheet" id="reach" aria-labelledby="reach-title">
-        <div class="sheet-head"><h2 id="reach-title"></h2><button class="x" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
-        <a class="btn sos-call huge" id="reach-112" href="tel:112">Call 112 now</a>
-        <p id="reach-status" role="status"></p>
-        <ul class="rows" id="reach-people"></ul>
-        <button class="btn soft wide" id="reach-copy">Copy the message</button>
-        <div id="reach-more">
-            <div class="medical-show" id="medical-show" hidden></div>
-            <h3>Other numbers in India</h3>
-            <ul class="numbers">
-                <li><a href="tel:100"><b>100</b>Police</a></li>
-                <li><a href="tel:102"><b>102</b>Ambulance</a></li>
-                <li><a href="tel:1091"><b>1091</b>Women's helpline</a></li>
-                <li><a href="tel:1363"><b>1363</b>Tourist helpline</a></li>
-            </ul>
-        </div>
-    </dialog>
+      <section id="start" class="cta-band" aria-labelledby="start-title">
+        <h2 id="start-title">Ready to try it?</h2>
+        <p>Open Voyni in your browser. There is nothing to sign up for, and your details stay on your device. An Android app is built from the same code.</p>
+        <p class="cta-row"><a class="btn" href="app.html">Open the app</a> <a class="btn btn-ghost" href="contact.html">Tell us what you think</a></p>
+      </section>
+    </div>
+  </main>
 
-    <!-- CHECK-IN IS DUE -->
-    <dialog class="sheet" id="due" aria-labelledby="due-title">
-        <h2 id="due-title">Are you okay?</h2>
-        <p>You asked Voyni to check on you.</p>
-        <button class="btn wide" id="due-ok">I'm okay</button>
-        <button class="btn soft wide" id="due-more">Ask me again in 15 minutes</button>
-        <button class="btn sos-call wide" id="due-help">I need help</button>
-    </dialog>
-
-    <!-- PRETEND CALL -->
-    <dialog class="call" id="call" aria-labelledby="call-name">
-        <p id="call-status">Incoming call</p>
-        <h2 id="call-name"></h2>
-        <div class="call-face" id="call-face"></div>
-        <p class="caption" id="call-caption" aria-live="polite"></p>
-        <div class="call-row" id="call-ringing">
-            <button class="round no" id="call-decline"><i><svg><use href="#i-call"/></svg></i>Decline</button>
-            <button class="round yes" id="call-accept"><i><svg><use href="#i-call"/></svg></i>Accept</button>
-        </div>
-        <div class="call-row" id="call-live" hidden>
-            <button class="round" id="call-mute" aria-pressed="false"><i>Mute</i></button>
-            <button class="round no" id="call-end"><i><svg><use href="#i-call"/></svg></i>End</button>
-        </div>
-    </dialog>
-
-    <!-- ADD SPENDING -->
-    <dialog class="sheet" id="spend-sheet" aria-labelledby="spend-title">
-        <div class="sheet-head"><h2 id="spend-title">Add spending</h2><button class="x" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
-        <form id="spend-form">
-            <p class="note" id="spend-note" role="status" hidden></p>
-            <label class="amount" for="spend-amount"><span>₹</span><input id="spend-amount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0" required aria-label="Amount in rupees"></label>
-            <label for="spend-name">What was it?</label>
-            <input id="spend-name" maxlength="60" placeholder="Chai at the ghat" required>
-            <div class="chips" id="spend-cats" role="group" aria-label="Kind of spending"></div>
-            <button class="btn wide" type="submit">Add it</button>
-        </form>
-    </dialog>
-
-    <!-- IMPORT -->
-    <dialog class="sheet tall" id="import-sheet" aria-labelledby="import-title">
-        <div class="sheet-head"><h2 id="import-title">Let it track itself</h2><button class="x" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
-        <h3>Paste a bank text</h3>
-        <p>Voyni finds the amount and the shop. You check it before it's added.</p>
-        <label class="sr" for="paste-text">Bank message</label>
-        <textarea id="paste-text" rows="3" placeholder="Rs.180 spent at Little Buddha Cafe on 14-Dec…"></textarea>
-        <p class="note bad" id="paste-msg" role="status" hidden></p>
-        <button class="btn wide" id="paste-go">Read it</button>
-        <h3>Apple Pay on iPhone</h3>
-        <p>An iPhone Shortcut can send each tap-to-pay here.</p>
-        <label for="site-url">Your Voyni web address</label>
-        <input id="site-url" type="url" placeholder="https://your-voyni.example" autocomplete="off">
-        <code id="link-template"></code>
-        <button class="btn soft wide" id="copy-link">Copy link for the Shortcut</button>
-        <details>
-            <summary>Show the 5 steps</summary>
-            <ol>
-                <li>Open <b>Shortcuts</b>, then <b>Automation</b>, <b>+</b>, <b>Transaction</b>.</li>
-                <li>Choose your cards and pick <b>Run Immediately</b>.</li>
-                <li>Choose <b>New Blank Automation</b> and add the action <b>URL</b>.</li>
-                <li>Paste the link. Swap <b>[Amount]</b> and <b>[Merchant]</b> for the variables with the same names.</li>
-                <li>Add <b>Open URLs</b> and save. Pay once to test it.</li>
-            </ol>
-            <p class="small">Menu names differ a little between iOS versions. Open Voyni in Safari, not from a Home Screen icon.</p>
-        </details>
-    </dialog>
-
-    <!-- ADD A MOMENT -->
-    <dialog class="sheet" id="moment-sheet" aria-labelledby="moment-title">
-        <div class="sheet-head"><h2 id="moment-title">A moment from today</h2><button class="x" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
-        <form id="moment-form">
-            <div class="moods" id="moment-moods"></div>
-            <p class="note" id="uneasy-note" hidden>Something feel off? <button type="button" class="link" id="uneasy-help">Open Help</button></p>
-            <label class="sr" for="moment-text">What happened?</label>
-            <textarea id="moment-text" rows="3" placeholder="What do you want to remember?" required></textarea>
-            <label class="btn soft wide" for="moment-photos"><svg><use href="#i-photo"/></svg><span id="moment-count">Add photos</span></label>
-            <input class="sr" id="moment-photos" type="file" accept="image/*" multiple>
-            <button class="btn wide" type="submit">Keep it</button>
-        </form>
-    </dialog>
-
-    <!-- PHOTO -->
-    <dialog class="photo" id="photo-view" aria-label="Photo"><img id="photo-big" alt=""><div class="pair"><button class="btn soft" id="photo-del">Delete</button><button class="btn" data-close>Close</button></div></dialog>
-
-    <!-- ADD SOMEONE -->
-    <dialog class="sheet" id="person-sheet" aria-labelledby="person-title">
-        <div class="sheet-head"><h2 id="person-title">Add someone you trust</h2><button class="x" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
-        <button class="btn soft wide" id="pick-contacts" hidden>Choose from my phone</button>
-        <form id="person-form">
-            <label for="p-name">Name</label><input id="p-name" maxlength="40" placeholder="Maa" required>
-            <label for="p-phone">Phone number</label><input id="p-phone" type="tel" inputmode="tel" placeholder="98765 43210" required>
-            <p class="note bad" id="person-msg" role="alert" hidden></p>
-            <button class="btn wide" type="submit">Add them</button>
-        </form>
-    </dialog>
-
-    <!-- TRIP -->
-    <dialog class="sheet" id="trip-sheet" aria-labelledby="trip-title">
-        <div class="sheet-head"><h2 id="trip-title">Your trip</h2><button class="x" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
-        <form id="trip-form">
-            <label for="t-name">Your name</label><input id="t-name" maxlength="24" required>
-            <label for="t-place">Where</label><input id="t-place" maxlength="40" required>
-            <div class="pair">
-                <div><label for="t-start">First day</label><input id="t-start" type="date" required></div>
-                <div><label for="t-days">Days</label><input id="t-days" type="number" min="1" max="60" required></div>
-            </div>
-            <label for="t-budget">Budget in ₹</label><input id="t-budget" type="number" min="1" required>
-            <button class="btn wide" type="submit">Save</button>
-        </form>
-    </dialog>
-
-    <!-- MEDICAL -->
-    <dialog class="sheet" id="medical-sheet" aria-labelledby="medical-title">
-        <div class="sheet-head"><h2 id="medical-title">If someone has to help you</h2><button class="x" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
-        <p>Shown on the SOS screen so a stranger can read it. Leave anything blank.</p>
-        <form id="medical-form">
-            <label for="md-blood">Blood group</label><input id="md-blood" maxlength="12">
-            <label for="md-allergy">Allergies</label><input id="md-allergy" maxlength="120">
-            <label for="md-meds">Medicines I take</label><input id="md-meds" maxlength="120">
-            <label for="md-stay">Where I'm staying</label><input id="md-stay" maxlength="120">
-            <button class="btn wide" type="submit">Save</button>
-        </form>
-    </dialog>
-
-    <!-- CONFIRM ERASE -->
-    <dialog class="sheet" id="erase-sheet" aria-labelledby="erase-title">
-        <h2 id="erase-title">Erase everything?</h2>
-        <p>Your people, spending, photos and journal are deleted from this device. This can't be undone.</p>
-        <button class="btn sos-call wide" id="erase-yes">Erase it all</button>
-        <button class="btn soft wide" data-close>Keep it</button>
-    </dialog>
-
-    <script src="JS/scene.js"></script>
-    <script src="JS/app.js"></script>
-    <script src="JS/leaflet.js"></script>
-    <script src="JS/nearby.js"></script>
-    <script src="JS/help.js"></script>
-    <script src="JS/money.js"></script>
-    <script src="JS/journal.js"></script>
-    <script src="JS/start.js"></script>
+  <footer class="site-footer clearfix">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">Voyni</p>
+        <p>Travel on your own, with someone in your corner.</p>
+        <p><a class="btn btn-small" href="app.html">Open the app</a></p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-it-works.html">How it works</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="safety.html">Safety</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Good to know</h2>
+        <ul>
+          <li><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap (our map data)</a></li>
+          <li><a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet (the map library)</a></li>
+          <li><a href="https://incredibleindia.gov.in/en/emergency" target="_blank" rel="noopener">Official emergency numbers, India</a></li>
+          <li><a href="https://fonts.google.com/specimen/Yatra+One" target="_blank" rel="noopener">Yatra One (our lettering)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal"><a href="#top">Back to top</a> &middot; &copy; <span id="year">2026</span> Voyni. A student design project.</p>
+  </footer>
+  <script src="JS/site.js"></script>
 </body>
-
 </html>
